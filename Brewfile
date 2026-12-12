@@ -24,6 +24,8 @@ brew "mysql-client"
 brew "neovim"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node@22"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
 # Convert bitmaps to vector graphics
 brew "potrace"
 # Interpreted, interactive, object-oriented programming language
