@@ -9,7 +9,9 @@ config = {
 	automatically_reload_config = true,
 	color_scheme = "Nord (Gogh)",
 	enable_tab_bar = true,
-	window_close_confirmation = "NeverPrompt",
+	window_close_confirmation = "AlwaysPrompt",
+	-- Prompt even when only a shell is running (default list skips zsh/bash/fish)
+	skip_close_confirmation_for_processes_named = {},
 	window_decorations = "RESIZE",
 	font = wezterm.font("FiraCode Nerd Font", { weight = "Medium", stretch = "Normal", style = "Normal" }),
 	font_size = 18,
