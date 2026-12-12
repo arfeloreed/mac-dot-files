@@ -1,7 +1,7 @@
 return {
-	"williamboman/mason.nvim",
+	"mason-org/mason.nvim",
 	dependencies = {
-		"williamboman/mason-lspconfig.nvim",
+		"mason-org/mason-lspconfig.nvim",
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
 	},
 	config = function()
@@ -28,14 +28,17 @@ return {
 		mason_lspconfig.setup({
 			-- list of servers for mason to install
 			ensure_installed = {
-				"pylsp",
 				"lua_ls",
 				"ts_ls",
 				"html",
 				"cssls",
 				"tailwindcss",
 				"ruff",
+				"pyright",
+				"copilot",
 			},
+			-- servers are started explicitly with vim.lsp.enable in lspconfig.lua
+			automatic_enable = false,
 		})
 
 		mason_tool_installer.setup({
