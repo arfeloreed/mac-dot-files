@@ -21,17 +21,16 @@ return {
 				python = { "ruff_organize_imports", "ruff_format", "ruff_fix" }, -- use with ruff linter
 			},
 			format_on_save = {
-				lsp_fallback = true,
+				lsp_format = "fallback",
 				async = false,
 				timeout_ms = 15000,
 			},
-			log_level = vim.log.levels.DEBUG,
 		})
 
 		-- format on normal and visual mode
-		vim.keymap.set({ "n", "v" }, "<leader>mp", function()
+		vim.keymap.set({ "n", "x" }, "<leader>mp", function()
 			conform.format({
-				lsp_fallback = true,
+				lsp_format = "fallback",
 				async = false,
 				timeout_ms = 15000,
 			})
