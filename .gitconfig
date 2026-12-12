@@ -1,0 +1,12 @@
+[init]
+	defaultBranch = main
+[user]
+	name = Arfelo Reed Torralba
+	email = CPAMaster1994@gmail.com
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+[core]
+	excludesFile = /Users/reed/.gitignore_global

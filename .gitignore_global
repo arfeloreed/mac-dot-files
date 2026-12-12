@@ -1,0 +1,11 @@
+.DS_Store
+
+**/.claude/settings.local.json
+
+# Personal files, never committed or shared, in every repo on this machine.
+# Notes, plans and evidence (reed's convention: reed-docs/ in each repo).
+reed-docs/
+# Prompt files at a repo root.
+/prompt*.md
+# Local file picker overrides for ripgrep, fd and Telescope.
+/.ignore
