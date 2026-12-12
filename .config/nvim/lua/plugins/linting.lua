@@ -9,20 +9,18 @@ return {
 			typescript = { "eslint_d" },
 			javascriptreact = { "eslint_d" },
 			typescriptreact = { "eslint_d" },
-			python = { "ruff" },
+			-- python: the ruff language server already reports these (lspconfig.lua)
 		}
 
-		lint.linters.eslint_d = {
-			args = {
-				"--no-warn-ignored", -- <-- for error of config not found
-				"--format",
-				"json",
-				"--stdin",
-				"--stdin-filename",
-				function()
-					return vim.api.nvim_buf_get_name(0)
-				end,
-			},
+		lint.linters.eslint_d.args = {
+			"--no-warn-ignored", -- <-- for error of config not found
+			"--format",
+			"json",
+			"--stdin",
+			"--stdin-filename",
+			function()
+				return vim.api.nvim_buf_get_name(0)
+			end,
 		}
 
 		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
