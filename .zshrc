@@ -17,3 +17,5 @@ ZSH_HIGHLIGHT_STYLES[path_prefix]=none
 source <(fzf --zsh)
 # starship init
 eval "$(starship init zsh)"
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
