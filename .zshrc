@@ -19,3 +19,8 @@ source <(fzf --zsh)
 eval "$(starship init zsh)"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/reed/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
