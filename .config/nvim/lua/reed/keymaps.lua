@@ -31,6 +31,14 @@ key("n", "<C-u>", "<C-u>zz") -- move half-screen up
 key("n", "n", "nzzzv")
 key("n", "N", "Nzzzv")
 key("x", "<leader>p", [["_dP]], { desc = "paste v.2" }) -- paste v.2
+-- select by syntax node with Neovim 0.12's treesitter selection (the same as the built-in
+-- `an` / `in`); in a file without a parser these do nothing
+key({ "n", "x" }, "<C-Space>", function()
+	vim.treesitter.select("parent", vim.v.count1)
+end, { desc = "Select the syntax node at the cursor, or grow the selection" })
+key("x", "<BS>", function()
+	vim.treesitter.select("child", vim.v.count1)
+end, { desc = "Shrink the selection back to the smaller syntax node" })
 key("n", "<leader>rw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace string pattern" }) -- replace string pattern under the cursor
 
 -- window management
