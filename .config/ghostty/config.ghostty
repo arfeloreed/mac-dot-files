@@ -1,0 +1,88 @@
+# Ghostty config.
+# Reload after editing: cmd+shift+,  (Ghostty does not watch this file)
+
+theme = Nord
+
+# No font-family on purpose: Ghostty then uses its built-in JetBrains Mono,
+# and its built-in Symbols Nerd Font for icons. font-style is left out too,
+# because Ghostty ignores it without a font-family. 18 is larger than the
+# default of 13.
+font-size = 18
+
+# Removes the dark fringe around coloured text (red on green and similar)
+# while keeping text weight close to macOS's own blending (native, the
+# macOS default).
+alpha-blending = linear-corrected
+
+# Lifts text that is almost the same colour as the background so it never
+# disappears. 1.1 is the docs' value for "avoid invisible text"; it is low
+# enough to leave the theme's normal colours alone (the default, 1, does
+# nothing).
+minimum-contrast = 1.1
+
+# A steady cursor, calmer on the eyes. Programs such as Neovim can still
+# ask for a blinking one.
+cursor-style-blink = false
+
+# See-through, blurred background. At 0.80 (tuned by eye) the desktop
+# shows through but text stays easy to read; 20 is Ghostty's own default
+# blur strength. The colour is darker than Nord's #2e3440 so text stays
+# readable over a bright desktop. On macOS, a change to background-opacity
+# needs a full quit and reopen of Ghostty, not a reload.
+background = #1c1f2a
+background-opacity = 0.80
+background-blur = 20
+
+# A thin gap at the sides and none at the top and bottom (the default is 2
+# on every side).
+window-padding-x = 3
+window-padding-y = 0
+
+# The window is rarely an exact number of cells, so a sliver of space is
+# left over. Spread it over all four edges instead of piling it up on the
+# right and bottom (true caps the top share and puts the rest at the bottom).
+window-padding-balance = true
+
+# Dock and app-switcher icon; the glass variant suits the blurred,
+# see-through window. Finder keeps the official icon (macOS limitation).
+macos-icon = glass
+
+# Always ask before closing a window or tab, even when nothing is running.
+# The default (true) asks only while a program is still running.
+confirm-close-surface = always
+
+# When a command that ran longer than 5 seconds (the default threshold)
+# finishes while this window is not focused, bounce the Dock icon, mark the
+# tab title (bell) and send a macOS notification (notify). The default
+# action is bell only, with no notification.
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = bell,notify
+
+# Hide the mouse pointer while typing so it never covers text; it comes
+# back as soon as the mouse moves.
+mouse-hide-while-typing = true
+
+# Reopen windows, tabs, splits and their folders after every quit. The
+# default saves them only after a forced quit or when window restoring is
+# turned on system-wide in System Settings. State is written on quit, so
+# the first quit after this change is the first one that saves.
+window-save-state = always
+
+# Selecting text copies it to the clipboard right away, no Command+C. It
+# also replaces whatever the clipboard held before. The macOS default is
+# none.
+copy-on-select = clipboard
+
+# Make ssh sessions behave: on first connect to a host, install Ghostty's
+# terminfo there with tic (ssh-terminfo), and fall back to xterm-256color
+# when that fails (ssh-env). Features left out keep their defaults, so
+# cursor, title and path stay on.
+shell-integration-features = ssh-env,ssh-terminfo
+
+# The left Option key acts as Alt, so Neovim's Option keys (harpoon's
+# Option+e and Option+1 to 4, Copilot's Option+l) reach it. Unset, Ghostty
+# treats Option as Alt only on the U.S. Standard and U.S. International
+# layouts; this Mac uses ABC, where Option+e is an accent key and nothing
+# reaches the terminal. The right Option still types special characters
+# such as é and ñ.
+macos-option-as-alt = left
