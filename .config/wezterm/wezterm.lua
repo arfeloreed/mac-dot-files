@@ -12,7 +12,7 @@ config = {
 	window_close_confirmation = "AlwaysPrompt",
 	-- Prompt even when only a shell is running (default list skips zsh/bash/fish)
 	skip_close_confirmation_for_processes_named = {},
-	window_decorations = "RESIZE",
+	window_decorations = "TITLE | RESIZE",
 	font = wezterm.font("FiraCode Nerd Font", { weight = "Medium", stretch = "Normal", style = "Normal" }),
 	font_size = 18,
 	background = {
