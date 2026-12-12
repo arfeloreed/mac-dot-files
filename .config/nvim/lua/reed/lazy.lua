@@ -20,4 +20,7 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
 	{ import = "plugins" },
+}, {
+	-- no plugin here needs luarocks
+	rocks = { enabled = false },
 })
