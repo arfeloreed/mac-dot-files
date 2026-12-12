@@ -2,6 +2,9 @@
 export PATH="/opt/homebrew/opt/node@22/bin:$PATH"
 export PATH="$PATH:/Users/reed/Library/Python/3.9/bin"
 export PATH="/Users/reed/.ebcli-virtual-env/executables:$PATH"
+# Default text editor for terminal tools (git, yazi, superfile)
+export EDITOR="nvim"
+export VISUAL="nvim"
 # Activate syntax highlighting
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 # Activate autosuggestions
